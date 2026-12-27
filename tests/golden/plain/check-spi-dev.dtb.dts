@@ -1,0 +1,40 @@
+/dts-v1/;
+
+/ {
+
+	spi@1 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		a@1 {
+			reg = <0x01>;
+		};
+
+		b@1 {
+			reg = <0x02>;
+		};
+
+		c {
+		};
+
+		d@3 {
+		};
+
+		e@a {
+			reg = <0x0a 0x0b>;
+		};
+
+		g {
+			reg = <0x01>;
+		};
+	};
+
+	spi@3 {
+		spi-slave;
+		#address-cells = <0x00>;
+		#size-cells = <0x00>;
+
+		slave {
+		};
+	};
+};

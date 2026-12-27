@@ -1,0 +1,26 @@
+/dts-v1/;
+
+/ {
+	interrupt-parent = <0x01>;
+
+	intc: interrupt-controller {
+		#interrupt-cells = <0x03>;
+		interrupt-controller;
+		phandle = <0x01>;
+	};
+
+	node {
+		#address-cells = <0x00>;
+		#interrupt-cells = <0x01>;
+		interrupt-map = <0x01 0x01 0x01 0x02 0x03>;
+		interrupt-map-mask = <0x00 0x00>;
+
+		child {
+			interrupts = <0x01>;
+		};
+	};
+
+	__symbols__ {
+		intc = "/interrupt-controller";
+	};
+};

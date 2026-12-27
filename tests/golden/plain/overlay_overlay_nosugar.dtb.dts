@@ -1,0 +1,100 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+
+	fragment@0 {
+		target = <&test>;
+
+		__overlay__ {
+			test-int-property = <0x2b>;
+		};
+	};
+
+	fragment@1 {
+		target = <&test>;
+
+		__overlay__ {
+			test-str-property = "foobar";
+		};
+	};
+
+	fragment@2 {
+		target = <&test>;
+
+		__overlay__ {
+			test-str-property-2 = "foobar2";
+		};
+	};
+
+	fragment@3 {
+		target = <&test>;
+
+		__overlay__ {
+
+			new-node {
+				new-property;
+			};
+		};
+	};
+
+	fragment@4 {
+		target = <&test>;
+
+		__overlay__ {
+
+			new-local-node {
+				new-property;
+				phandle = <0x01>;
+			};
+		};
+	};
+
+	fragment@5 {
+		target = <&test>;
+
+		__overlay__ {
+			test-phandle = <&test>, <&{/fragment@4/__overlay__/new-local-node}>;
+		};
+	};
+
+	fragment@6 {
+		target = <&test>;
+
+		__overlay__ {
+			test-several-phandle = <&{/fragment@4/__overlay__/new-local-node}>, <&{/fragment@4/__overlay__/new-local-node}>;
+		};
+	};
+
+	fragment@7 {
+		target = <&test>;
+
+		__overlay__ {
+
+			sub-test-node {
+				new-sub-test-property;
+			};
+		};
+	};
+
+	__fixups__ {
+		test = "/fragment@0:target:0", "/fragment@1:target:0", "/fragment@2:target:0", "/fragment@3:target:0", "/fragment@4:target:0", "/fragment@5:target:0", "/fragment@5/__overlay__:test-phandle:0", "/fragment@6:target:0", "/fragment@7:target:0";
+	};
+
+	__local_fixups__ {
+
+		fragment@5 {
+
+			__overlay__ {
+				test-phandle = <0x04>;
+			};
+		};
+
+		fragment@6 {
+
+			__overlay__ {
+				test-several-phandle = <0x00 0x04>;
+			};
+		};
+	};
+};

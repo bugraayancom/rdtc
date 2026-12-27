@@ -1,0 +1,112 @@
+/dts-v1/;
+
+/ {
+
+	i2c-a {
+	};
+
+	i2c@0 {
+	};
+
+	i2c0: i2c {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		phandle = <0x01>;
+
+		a@10 {
+			reg = <0x10>;
+		};
+
+		b@10 {
+			reg = <0x11>;
+		};
+
+		c {
+		};
+
+		d@5 {
+		};
+
+		e {
+			reg;
+		};
+
+		f@400 {
+			reg = <0x400>;
+		};
+
+		g@80 {
+			reg = <0x80>;
+		};
+
+		h@80 {
+			reg = <0x80000080>;
+		};
+
+		i@400 {
+			reg = <0x80000400>;
+		};
+
+		j@10 {
+			reg = <0x40000010>;
+		};
+
+		k@10 {
+			reg = <0x10 0x90 0x91>;
+		};
+	};
+
+	i2c-x1 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		i2c-bus {
+
+			a@1 {
+				reg = <0x02>;
+			};
+		};
+	};
+
+	i2c-bus {
+
+		a {
+		};
+	};
+
+	i2c-arb {
+
+		a {
+		};
+	};
+
+	i2c@1 {
+		#address-cells = <0x02>;
+		#size-cells = <0x01>;
+	};
+
+	i2c@2 {
+		#address-cells = <0x02>;
+		#size-cells = <0x01>;
+
+		x {
+		};
+	};
+
+	i2c@3 {
+
+		i2c-bus@0 {
+		};
+
+		x {
+		};
+	};
+
+	i2c@4 {
+		x;
+	};
+
+	__symbols__ {
+		i2c0 = "/i2c";
+	};
+};

@@ -1,0 +1,15 @@
+/dts-v1/;
+
+/ {
+	test-phandle = <0x01>;
+	test-path = "/node4";
+
+	node3 {
+		test = "test";
+		phandle = <0x01>;
+	};
+
+	node4 {
+		test;
+	};
+};

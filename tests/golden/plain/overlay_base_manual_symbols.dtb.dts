@@ -1,0 +1,18 @@
+/dts-v1/;
+
+/ {
+
+	test: test-node {
+		phandle = <0x01>;
+		test-int-property = <0x2a>;
+		test-str-property = "foo";
+
+		sub-test-node {
+			sub-test-property;
+		};
+	};
+
+	__symbols__ {
+		test = "/test-node";
+	};
+};

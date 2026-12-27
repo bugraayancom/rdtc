@@ -1,0 +1,13 @@
+/dts-v1/;
+
+/ {
+	prop = "foo";
+
+	l1: node {
+		phandle = <0x01>;
+	};
+
+	__symbols__ {
+		l1 = "/node";
+	};
+};

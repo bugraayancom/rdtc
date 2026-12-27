@@ -1,0 +1,46 @@
+/dts-v1/;
+
+/ {
+	rref = <0x02>;
+	phandle = <0x02>;
+
+	n1: node1 {
+		linux,phandle = <0x2000>;
+		ref = <0x01>;
+		lref = <0x01>;
+	};
+
+	n2: node2 {
+		phandle = <0x01>;
+		ref = <0x2000>;
+		lref = <0x2000>;
+	};
+
+	n3: node3 {
+		ref = <0x03>;
+		lref = <0x03>;
+		phandle = <0x05>;
+	};
+
+	n4: node4 {
+		phandle = <0x03>;
+	};
+
+	n5: node5 {
+		linux,phandle = <0x04>;
+		phandle = <0x04>;
+	};
+
+	node6 {
+		linux,phandle = <0xfffffffe>;
+		phandle = <0xfffffffe>;
+	};
+
+	__symbols__ {
+		n1 = "/node1";
+		n2 = "/node2";
+		n3 = "/node3";
+		n4 = "/node4";
+		n5 = "/node5";
+	};
+};

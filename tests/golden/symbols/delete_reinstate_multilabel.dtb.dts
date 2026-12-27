@@ -1,0 +1,13 @@
+/dts-v1/;
+
+/ {
+	prop = "value";
+
+	node {
+		prop = "value";
+		phandle = <0x01>;
+	};
+
+	__symbols__ {
+	};
+};

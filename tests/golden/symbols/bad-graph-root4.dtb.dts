@@ -1,0 +1,33 @@
+/dts-v1/;
+
+/ {
+
+	bar: bar {
+		phandle = <0x03>;
+
+		port {
+
+			bar_con: endpoint {
+				remote-endpoint = <0x01>;
+				phandle = <0x02>;
+			};
+		};
+	};
+
+	foo {
+		remote-endpoint = <0x02>;
+
+		port {
+
+			foo_con: endpoint {
+				phandle = <0x01>;
+			};
+		};
+	};
+
+	__symbols__ {
+		bar = "/bar";
+		bar_con = "/bar/port/endpoint";
+		foo_con = "/foo/port/endpoint";
+	};
+};

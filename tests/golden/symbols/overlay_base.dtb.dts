@@ -1,0 +1,26 @@
+/dts-v1/;
+
+/ {
+
+	test: test-node {
+		test-int-property = <0x2a>;
+		test-str-property = "foo";
+		phandle = <0x01>;
+
+		subtest: sub-test-node {
+			sub-test-property;
+			phandle = <0x02>;
+
+			subtest_with_long_path: sub-test-node-with-very-long-target-path {
+				long-test-path-property;
+				phandle = <0x03>;
+			};
+		};
+	};
+
+	__symbols__ {
+		test = "/test-node";
+		subtest = "/test-node/sub-test-node";
+		subtest_with_long_path = "/test-node/sub-test-node/sub-test-node-with-very-long-target-path";
+	};
+};

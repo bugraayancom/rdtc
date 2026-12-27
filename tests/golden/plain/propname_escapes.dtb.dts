@@ -1,0 +1,6 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#gpio-cells = <0x02>;
+};

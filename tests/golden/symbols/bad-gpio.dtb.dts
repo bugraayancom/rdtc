@@ -1,0 +1,19 @@
+/dts-v1/;
+
+/ {
+
+	gpio: gpio-controller {
+		#gpio-cells = <0x03>;
+		phandle = <0x01>;
+	};
+
+	node {
+		nr-gpios = <0x01>;
+		foo-gpios = <0x01>;
+		bar-gpio = <0x01 0x01 0x02 0x03>;
+	};
+
+	__symbols__ {
+		gpio = "/gpio-controller";
+	};
+};

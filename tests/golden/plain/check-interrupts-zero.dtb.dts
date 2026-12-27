@@ -1,0 +1,15 @@
+/dts-v1/;
+
+/ {
+
+	z0 {
+		#interrupt-cells = <0x00>;
+		interrupt-controller;
+		phandle = <0x01>;
+	};
+
+	j {
+		interrupts = <0x01>;
+		interrupt-parent = <0x01>;
+	};
+};

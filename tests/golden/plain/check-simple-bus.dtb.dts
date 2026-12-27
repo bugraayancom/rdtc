@@ -1,0 +1,63 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x01>;
+
+	bus {
+		compatible = "foo", "simple-bus";
+		#address-cells = <0x02>;
+		#size-cells = <0x01>;
+		ranges = <0x00 0x00 0x00 0x01>;
+
+		a@100000000 {
+			reg = <0x01 0x00 0x01>;
+		};
+
+		a2@0,1 {
+			reg = <0x00 0x01 0x01>;
+		};
+
+		b@1 {
+			ranges = <0x00 0x00 0x01 0x01>;
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+		};
+
+		c {
+		};
+
+		c2 {
+			ranges;
+		};
+
+		d@5 {
+		};
+
+		e {
+			reg;
+		};
+
+		f {
+			compatible = "x";
+
+			x {
+			};
+		};
+
+		g@A {
+			reg = <0x00 0x0a 0x01>;
+		};
+
+		h {
+			reg = <0x00 0x00 0x01>;
+		};
+	};
+
+	bus2 {
+		compatible = "simple-bus-x";
+
+		a@5 {
+		};
+	};
+};

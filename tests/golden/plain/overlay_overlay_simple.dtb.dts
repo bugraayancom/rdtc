@@ -1,0 +1,17 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+
+	fragment@0 {
+		target = <&test>;
+
+		__overlay__ {
+			test-int-property = <0x2b>;
+		};
+	};
+
+	__fixups__ {
+		test = "/fragment@0:target:0";
+	};
+};

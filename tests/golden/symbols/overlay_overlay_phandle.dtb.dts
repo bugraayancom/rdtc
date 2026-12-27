@@ -1,0 +1,64 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+
+	fragment@0 {
+		target-path = "/";
+
+		__overlay__ {
+
+			node_b2: b {
+				value = <0x2a>;
+				d = <&node_d>;
+				phandle = <0x01>;
+			};
+
+			node_c: c {
+				value = <0x17>;
+				b = <&node_b2>;
+				phandle = <0x02>;
+			};
+
+			d {
+				a = <&node_a>;
+				c = <&node_c>;
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <&node_a>;
+
+		__overlay__ {
+			value = <0x20>;
+		};
+	};
+
+	__symbols__ {
+		node_b2 = "/fragment@0/__overlay__/b";
+		node_c = "/fragment@0/__overlay__/c";
+	};
+
+	__fixups__ {
+		node_d = "/fragment@0/__overlay__/b:d:0";
+		node_a = "/fragment@0/__overlay__/d:a:0", "/fragment@1:target:0";
+	};
+
+	__local_fixups__ {
+
+		fragment@0 {
+
+			__overlay__ {
+
+				c {
+					b = <0x00>;
+				};
+
+				d {
+					c = <0x00>;
+				};
+			};
+		};
+	};
+};

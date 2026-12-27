@@ -1,0 +1,23 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x00>;
+
+	test1 {
+		test-properties = <0x03>;
+
+		test {
+			linux,phandle = <0x01>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+		};
+	};
+
+	test2 {
+		test-properties = <0x00>;
+
+		test {
+		};
+	};
+};

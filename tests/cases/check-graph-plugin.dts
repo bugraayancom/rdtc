@@ -1,0 +1,5 @@
+/dts-v1/;
+/plugin/;
+&x { port { e: endpoint { remote-endpoint=<&foo>; }; }; port@1 { endpoint@1 { remote-endpoint=<&e>; }; }; p { q { remote-endpoint=<&e>; }; }; };
+&foo { remote-endpoint=<&e>; };
+&z { endpoint { remote-endpoint=<&e>; }; };

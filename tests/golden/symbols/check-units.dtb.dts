@@ -1,0 +1,90 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x01>;
+
+	a@0x1 {
+		reg = <0x01 0x01>;
+	};
+
+	b@01 {
+		reg = <0x01 0x01>;
+	};
+
+	c@0x01 {
+		reg = <0x01 0x01>;
+	};
+
+	d@0 {
+		reg = <0x00 0x01>;
+	};
+
+	e@00 {
+		reg = <0x00 0x01>;
+	};
+
+	f@0,1 {
+		reg = <0x00 0x01>;
+	};
+
+	g@0x {
+		reg = <0x00 0x01>;
+	};
+
+	h@1 {
+		reg = <0x01 0x01>;
+	};
+
+	i@1 {
+		reg = <0x01 0x01>;
+		status = "disabled";
+	};
+
+	j@1 {
+		reg = <0x01 0x01>;
+		status = "disabled";
+	};
+
+	k@1 {
+		reg = <0x01 0x01>;
+		status = "okay";
+	};
+
+	l@ {
+		reg = <0x01 0x01>;
+	};
+
+	m@ {
+	};
+
+	n {
+		reg;
+	};
+
+	o {
+		ranges;
+	};
+
+	p {
+		ranges = <0x01 0x01 0x01>;
+	};
+
+	q@1 {
+		ranges;
+	};
+
+	r@0y {
+		reg = <0x01 0x01>;
+	};
+
+	s@0X1 {
+		reg = <0x01 0x01>;
+	};
+
+	t@5 {
+	};
+
+	u@5 {
+	};
+};

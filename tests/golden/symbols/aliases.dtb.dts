@@ -1,0 +1,38 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x00>;
+
+	aliases {
+		empty = [00];
+		loop = "loop";
+		nonull = [62 61 64];
+		relative = "s1/subsubnode";
+		s1 = "/subnode@1";
+		ss1 = "/subnode@1/subsubnode";
+		sss1 = "/subnode@1/subsubnode/subsubsubnode";
+	};
+
+	sub1: subnode@1 {
+		compatible = "subnode1";
+		reg = <0x01>;
+		phandle = <0x01>;
+
+		subsub1: subsubnode {
+			compatible = "subsubnode1", "subsubnode";
+			phandle = <0x02>;
+
+			subsubsub1: subsubsubnode {
+				compatible = "subsubsubnode1", "subsubsubnode";
+				phandle = <0x03>;
+			};
+		};
+	};
+
+	__symbols__ {
+		sub1 = "/subnode@1";
+		subsub1 = "/subnode@1/subsubnode";
+		subsubsub1 = "/subnode@1/subsubnode/subsubsubnode";
+	};
+};

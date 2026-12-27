@@ -1,0 +1,122 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x01>;
+
+	ic {
+		interrupt-controller;
+		#interrupt-cells = <0x02>;
+		#address-cells = <0x00>;
+		phandle = <0x01>;
+	};
+
+	ia {
+		interrupt-controller;
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		phandle = <0x02>;
+	};
+
+	nc {
+		phandle = <0x03>;
+	};
+
+	na {
+		interrupt-controller;
+		#interrupt-cells = <0x01>;
+		phandle = <0x04>;
+	};
+
+	a {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		interrupt-map = <0x00 0x01 0x01 0x01 0x02 0x00 0x02 0x02 0x01 0x02>;
+		interrupt-map-mask = <0x01 0x02>;
+	};
+
+	b {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = <0x00 0x01 0x01 0x01>;
+	};
+
+	c {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = <0x00 0x01>;
+	};
+
+	c2 {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = <0x00>;
+	};
+
+	d {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = <0x00 0x01 0x03>;
+	};
+
+	e {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = <0x00 0x01 0x04 0x01 0x00 0x01 0x04 0x01>;
+	};
+
+	f {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = <0x00 0x01 0x01 0x01>;
+	};
+
+	g {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = <0x00 0x01 0x37 0x01>;
+	};
+
+	h {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = <0x00 0x01 0x00 0x01>;
+	};
+
+	h2 {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = <0x00 0x01 0xffffffff 0x01>;
+	};
+
+	i {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = [01 02];
+	};
+
+	j {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map;
+	};
+
+	k {
+		#interrupt-cells = <0x01>;
+		interrupt-map = <0x00 0x01 0x01 0x01 0x02>;
+	};
+
+	m {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = <0x00 0x01 0x01 0x01 0x02>;
+		interrupt-map-mask = [01];
+	};
+
+	n {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x01>;
+		interrupt-map = <0x00 0x01 0x01 0x01 0x02 0x00>;
+	};
+};

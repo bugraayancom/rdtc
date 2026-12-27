@@ -1,0 +1,26 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+
+	fragment@1 {
+		target = <&foo>;
+
+		__overlay__ {
+			overlay-1-property;
+
+			bar: barnode {
+				bar-property = "bar";
+				phandle = <0x01>;
+			};
+		};
+	};
+
+	__symbols__ {
+		bar = "/fragment@1/__overlay__/barnode";
+	};
+
+	__fixups__ {
+		foo = "/fragment@1:target:0";
+	};
+};

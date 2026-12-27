@@ -1,0 +1,20 @@
+/dts-v1/;
+
+/ {
+
+	bar {
+
+		port {
+
+			endpoint {
+				remote-endpoint = <0x01>;
+				phandle = <0x02>;
+			};
+		};
+	};
+
+	endpoint {
+		remote-endpoint = <0x02>;
+		phandle = <0x01>;
+	};
+};

@@ -1,0 +1,26 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+
+	fragment@1 {
+		target = <&bar>;
+
+		__overlay__ {
+			overlay-2-property;
+
+			baz: baznode {
+				baz-property = "baz";
+				phandle = <0x01>;
+			};
+		};
+	};
+
+	__symbols__ {
+		baz = "/fragment@1/__overlay__/baznode";
+	};
+
+	__fixups__ {
+		bar = "/fragment@1:target:0";
+	};
+};

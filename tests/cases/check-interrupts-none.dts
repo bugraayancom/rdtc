@@ -1,0 +1,2 @@
+/dts-v1/;
+/ { a { interrupts=<1>; b { interrupts=<2>; }; }; };

@@ -1,0 +1,41 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+
+	fragment@0 {
+		target = <&test>;
+
+		__overlay__ {
+
+			parent: new-node {
+				parent-property;
+				new-merged-property;
+				phandle = <0x01>;
+
+				new-merged-node {
+					new-property;
+				};
+			};
+		};
+	};
+
+	fragment@1 {
+		target-path = "/";
+
+		__overlay__ {
+
+			new-root-node {
+				new-root-node-property;
+			};
+		};
+	};
+
+	__symbols__ {
+		parent = "/fragment@0/__overlay__/new-node";
+	};
+
+	__fixups__ {
+		test = "/fragment@0:target:0";
+	};
+};

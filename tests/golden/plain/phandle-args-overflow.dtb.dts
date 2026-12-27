@@ -1,0 +1,10 @@
+/dts-v1/;
+
+/ {
+	clocks = <0x01 0x01>;
+
+	poc {
+		phandle = <0x01>;
+		#clock-cells = <0xffffffff>;
+	};
+};

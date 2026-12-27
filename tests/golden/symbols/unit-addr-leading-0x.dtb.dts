@@ -1,0 +1,13 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x01>;
+
+	bus {
+
+		node@0x1 {
+			reg = <0x01 0x00>;
+		};
+	};
+};

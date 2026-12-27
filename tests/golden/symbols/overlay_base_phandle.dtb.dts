@@ -1,0 +1,25 @@
+/dts-v1/;
+
+/ {
+
+	node_a: a {
+		value = <0x11>;
+		phandle = <0x01>;
+	};
+
+	node_b: b {
+		a = <0x01>;
+		phandle = <0x02>;
+	};
+
+	node_d: d {
+		b = <0x02>;
+		phandle = <0x03>;
+	};
+
+	__symbols__ {
+		node_a = "/a";
+		node_b = "/b";
+		node_d = "/d";
+	};
+};

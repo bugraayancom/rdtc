@@ -1,0 +1,28 @@
+/dts-v1/;
+
+/ {
+	model = "SomeModel";
+	compatible = "Nothing";
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x00 0x00 0x00 0x20000000>;
+	};
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		d10 = <0x0a>;
+		d23 = <0x17>;
+		b101 = <0x05>;
+		o17 = <0x0f>;
+		hd00d = <0xd00d>;
+		stuff = <0x4d2 0x162e 0x2334 0xd80>;
+		bad-d-1 = <0x00>;
+		bad-d-2 = <0x860ddf79>;
+		bad-o-1 = <0x00>;
+		bad-o-2 = <0x9cb8a72e>;
+	};
+};

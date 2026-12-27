@@ -1,0 +1,89 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+
+	fragment@0 {
+		target-path = "/test-node";
+
+		__overlay__ {
+			test-int-property = <0x2b>;
+		};
+	};
+
+	fragment@1 {
+		target-path = "/test-node";
+
+		__overlay__ {
+			test-str-property = "foobar";
+		};
+	};
+
+	fragment@2 {
+		target-path = "/test-node";
+
+		__overlay__ {
+			test-str-property-2 = "foobar2";
+		};
+	};
+
+	fragment@3 {
+		target-path = "/test-node";
+
+		__overlay__ {
+
+			new-node {
+				new-property;
+			};
+		};
+	};
+
+	fragment@4 {
+		target-path = "/";
+
+		__overlay__ {
+
+			new-local-node {
+				new-property;
+				phandle = <0x01>;
+			};
+		};
+	};
+
+	fragment@5 {
+		target-path = "/";
+
+		__overlay__ {
+			test-several-phandle = <&{/fragment@4/__overlay__/new-local-node}>, <&{/fragment@4/__overlay__/new-local-node}>;
+		};
+	};
+
+	fragment@6 {
+		target-path = "/test-node";
+
+		__overlay__ {
+
+			sub-test-node {
+				new-sub-test-property;
+			};
+		};
+	};
+
+	fragment@7 {
+		target-path = "/new-local-node";
+
+		__overlay__ {
+			another-new-property;
+		};
+	};
+
+	__local_fixups__ {
+
+		fragment@5 {
+
+			__overlay__ {
+				test-several-phandle = <0x00 0x04>;
+			};
+		};
+	};
+};

@@ -1,0 +1,95 @@
+/dts-v1/;
+
+/ {
+	interrupt-parent = <0x01>;
+
+	ic {
+		interrupt-controller;
+		#interrupt-cells = <0x02>;
+		interrupts = <0x01 0x02>;
+		phandle = <0x01>;
+
+		child {
+			interrupts = <0x01 0x02 0x03>;
+		};
+	};
+
+	ic2 {
+		interrupt-controller;
+		phandle = <0x04>;
+	};
+
+	no {
+		phandle = <0x03>;
+	};
+
+	cc {
+		#interrupt-cells = <0x01>;
+		interrupt-controller;
+		phandle = <0x02>;
+	};
+
+	z0 {
+		#interrupt-cells = <0x00>;
+		interrupt-controller;
+	};
+
+	a {
+		interrupts = <0x01 0x02>;
+	};
+
+	b {
+		interrupts = <0x01 0x02 0x03>;
+	};
+
+	c {
+		interrupts = <0x01>;
+		interrupt-parent = <0x02>;
+	};
+
+	d {
+		interrupts = <0x01>;
+		interrupt-parent = <0x03>;
+	};
+
+	e {
+		interrupts = <0x01>;
+		interrupt-parent = <0x04>;
+	};
+
+	f {
+		interrupts = <0x01>;
+		interrupt-parent = <0x4d>;
+	};
+
+	g {
+		interrupts = [01];
+	};
+
+	h {
+		interrupts;
+	};
+
+	i {
+		interrupts = <0x01>;
+		interrupt-parent = <0x00>;
+	};
+
+	i2 {
+		interrupts = <0x01>;
+		interrupt-parent = <0xffffffff>;
+	};
+
+	m {
+		interrupt-controller;
+
+		l1 {
+			interrupts = <0x01>;
+		};
+	};
+
+	n {
+		interrupts = <0x01 0x02>;
+		interrupts-extended = <0x01 0x01 0x02>;
+	};
+};

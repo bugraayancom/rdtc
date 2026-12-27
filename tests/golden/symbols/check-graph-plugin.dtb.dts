@@ -1,0 +1,103 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+
+	fragment@0 {
+		target = <&x>;
+
+		__overlay__ {
+
+			port {
+
+				e: endpoint {
+					remote-endpoint = <&foo>;
+					phandle = <0x01>;
+				};
+			};
+
+			port@1 {
+
+				endpoint@1 {
+					remote-endpoint = <&e>;
+				};
+			};
+
+			p {
+
+				q {
+					remote-endpoint = <&e>;
+				};
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <&foo>;
+
+		__overlay__ {
+			remote-endpoint = <&e>;
+		};
+	};
+
+	fragment@2 {
+		target = <&z>;
+
+		__overlay__ {
+
+			endpoint {
+				remote-endpoint = <&e>;
+			};
+		};
+	};
+
+	__symbols__ {
+		e = "/fragment@0/__overlay__/port/endpoint";
+	};
+
+	__fixups__ {
+		x = "/fragment@0:target:0";
+		foo = "/fragment@0/__overlay__/port/endpoint:remote-endpoint:0", "/fragment@1:target:0";
+		z = "/fragment@2:target:0";
+	};
+
+	__local_fixups__ {
+
+		fragment@0 {
+
+			__overlay__ {
+
+				port@1 {
+
+					endpoint@1 {
+						remote-endpoint = <0x00>;
+					};
+				};
+
+				p {
+
+					q {
+						remote-endpoint = <0x00>;
+					};
+				};
+			};
+		};
+
+		fragment@1 {
+
+			__overlay__ {
+				remote-endpoint = <0x00>;
+			};
+		};
+
+		fragment@2 {
+
+			__overlay__ {
+
+				endpoint {
+					remote-endpoint = <0x00>;
+				};
+			};
+		};
+	};
+};

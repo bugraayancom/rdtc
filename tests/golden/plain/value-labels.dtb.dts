@@ -1,0 +1,7 @@
+/dts-v1/;
+
+/ {
+	prop1 = "a", "b";
+	prop2 = <0xdeadbeef 0xabcd1234>;
+	prop3 = [ab cd];
+};

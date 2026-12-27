@@ -1,0 +1,29 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x00>;
+
+	foo {
+
+		port {
+
+			endpoint {
+				remote-endpoint = <0x02>;
+				phandle = <0x01>;
+			};
+		};
+	};
+
+	x {
+		interrupts = <0x01>;
+		interrupt-parent = <0x03>;
+		clocks = <0x03>;
+	};
+
+	y {
+		#interrupt-cells = <0x01>;
+		#address-cells = <0x00>;
+		interrupt-map = <0x01 0x03 0x01>;
+	};
+};

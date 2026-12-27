@@ -1,0 +1,17 @@
+/dts-v1/;
+
+/ {
+
+	test-node {
+		test-int-property = <0x2a>;
+		test-str-property = "foo";
+
+		sub-test-node {
+			sub-test-property;
+
+			sub-test-node-with-very-long-target-path {
+				long-test-path-property;
+			};
+		};
+	};
+};

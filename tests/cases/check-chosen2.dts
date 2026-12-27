@@ -1,0 +1,2 @@
+/dts-v1/;
+/ { chosen@0 { bootargs=<1>; linux,stdout-path=<1>; }; };

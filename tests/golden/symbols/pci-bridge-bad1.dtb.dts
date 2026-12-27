@@ -1,0 +1,17 @@
+/dts-v1/;
+
+/ {
+	compatible = "example,pci-bridge-ok";
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+
+	abadname@0 {
+		device_type = "pci";
+		compatible = "example,pci-bridge";
+		#address-cells = <0x03>;
+		#size-cells = <0x02>;
+		reg = <0x00 0x00 0x00 0x1000>;
+		bus-range = <0x00 0xff>;
+		ranges = <0x00 0x00 0x00 0x00 0x00 0x00 0x10000>;
+	};
+};

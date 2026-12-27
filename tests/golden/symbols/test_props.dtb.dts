@@ -1,0 +1,16 @@
+/dts-v1/;
+
+/ {
+	compatible = "test_props";
+	prop-hex32 = <0xdeadbeef>;
+	prop-uint32 = <0x7b>;
+	prop-int32 = <0xfffffffe>;
+	prop-hex64 = <0xdeadbeef 0x1abcdef>;
+	prop-uint64 = <0x7fffffff 0xffffffff>;
+	prop-int64 = <0xffffffff 0xfffffffe>;
+	prop-int32-array = <0x80 0xfffffff0 0xfffffffe>;
+	prop-uint32-array = <0x01 0x98765432 0xdeadbeef>;
+	prop-int64-array = <0x01 0x00 0xffffffff 0xfffffffe>;
+	prop-uint64-array = <0x01 0x00 0x00 0x01>;
+	prop-bool;
+};

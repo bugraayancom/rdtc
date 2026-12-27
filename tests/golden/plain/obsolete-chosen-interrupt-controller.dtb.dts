@@ -1,0 +1,16 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x01>;
+
+	pic@0 {
+		reg = <0x00 0x10>;
+		interrupt-controller;
+		phandle = <0x01>;
+	};
+
+	chosen {
+		interrupt-controller = <0x01>;
+	};
+};

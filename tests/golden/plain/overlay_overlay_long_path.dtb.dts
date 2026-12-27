@@ -1,0 +1,44 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+
+	fragment@0 {
+		target = <&subtest_with_long_path>;
+
+		__overlay__ {
+
+			test-0 {
+				prop = "lpath";
+			};
+
+			test-1 {
+				prop = "lpath";
+			};
+
+			test-2 {
+				prop = "lpath";
+			};
+
+			test-3 {
+				prop = "lpath";
+			};
+
+			test-4 {
+				prop = "lpath";
+			};
+
+			test-5 {
+				prop = "lpath";
+			};
+
+			test-6 {
+				prop = "lpath";
+			};
+		};
+	};
+
+	__fixups__ {
+		subtest_with_long_path = "/fragment@0:target:0";
+	};
+};

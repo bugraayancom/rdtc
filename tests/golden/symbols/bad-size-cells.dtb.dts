@@ -1,0 +1,13 @@
+/dts-v1/;
+
+/ {
+
+	mangled {
+		#address-cells = <0x00>;
+		#size-cells = <0x00>;
+
+		valid {
+			reg = <0x00 0x4000000>;
+		};
+	};
+};

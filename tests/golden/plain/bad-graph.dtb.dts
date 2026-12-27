@@ -1,0 +1,24 @@
+/dts-v1/;
+
+/ {
+
+	ports {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		port-a@0 {
+			reg = <0x00>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+
+			endpoint@d0 {
+				reg = <0x00>;
+				remote-endpoint = <0xdeadbeef>;
+			};
+		};
+
+		port@1 {
+			reg = <0x00>;
+		};
+	};
+};

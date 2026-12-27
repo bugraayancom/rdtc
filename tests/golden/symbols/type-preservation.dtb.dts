@@ -1,0 +1,40 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x00>;
+
+	sub1: subnode@1 {
+		compatible = "subnode1";
+		reg = <0x01>;
+		int-array = <0x00 0x01 0x02 0x03>;
+		int8 = [56];
+		int8-array = <0x123456>;
+		int16 = [32 10];
+		int16-array = <0x12345678 0x90abcdef>;
+		int16-matrix = <0x12345678 0x90ab 0xcdef>;
+		int64 = <0x02 0x00>;
+		int64-array = <0x01 0x00 0x00 0x00>;
+		a-string-with-nulls = "foo", "bar", "baz";
+		a-phandle = <0x01>;
+		a-phandle-with-args = <0x01 0x00 0x01 0x01 0x02 0x03>;
+		mixed-ints-and-phandles = <0x01 0x01 0x02 0x01>;
+		phandle = <0x02>;
+
+		subsub1: subsubnode {
+			compatible = "subsubnode1", "subsubnode";
+			phandle = <0x01>;
+
+			subsubsub1: subsubsubnode {
+				compatible = [73 75 62 73 75 62 73 75 62 6e 6f 64 65 31 00 00 00 12 34 73 75 62 73 75 62 73 75 62 6e 6f 64 65 00];
+				phandle = <0x03>;
+			};
+		};
+	};
+
+	__symbols__ {
+		sub1 = "/subnode@1";
+		subsub1 = "/subnode@1/subsubnode";
+		subsubsub1 = "/subnode@1/subsubnode/subsubsubnode";
+	};
+};

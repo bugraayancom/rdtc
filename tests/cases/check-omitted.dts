@@ -1,0 +1,7 @@
+/dts-v1/;
+/ { #address-cells=<1>; #size-cells=<0>;
+ /omit-if-no-ref/ bar { b: port { eb: endpoint { remote-endpoint=<&ef>; }; }; ic: ic { interrupt-controller; #interrupt-cells=<1>; #clock-cells=<0>; }; };
+ foo { port { ef: endpoint { remote-endpoint=<&eb>; }; }; };
+ x { interrupts=<1>; interrupt-parent=<&ic>; clocks=<&ic>; };
+ y { #interrupt-cells=<1>; #address-cells=<0>; interrupt-map=<1 &ic 1>; };
+};

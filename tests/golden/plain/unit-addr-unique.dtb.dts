@@ -1,0 +1,14 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x00>;
+
+	foo@1 {
+		reg = <0x01>;
+	};
+
+	bar@1 {
+		reg = <0x01>;
+	};
+};

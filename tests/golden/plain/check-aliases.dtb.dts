@@ -1,0 +1,29 @@
+/dts-v1/;
+
+/ {
+
+	aliases {
+		a = "/x";
+		A = "/x";
+		b_c = "/x";
+		d = "x";
+		e = "/x";
+		f = "/x/";
+		g = "/y";
+		h;
+		i = <0x01>;
+		j = "/x", "/y";
+		phandle = <0x04>;
+		linux,phandle = <0x04>;
+		l = "/";
+		m = "//x";
+		n1-2 = "/x";
+	};
+
+	x {
+
+		aliases {
+			q = "/z";
+		};
+	};
+};

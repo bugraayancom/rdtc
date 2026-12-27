@@ -1,0 +1,30 @@
+/dts-v1/;
+
+/ {
+
+	frag1: fragment@1 {
+		target-path = "/foonode";
+		phandle = <0x01>;
+
+		local: localinfo {
+			phandle = <0x02>;
+		};
+
+		foo: __overlay__ {
+			overlay-1-property;
+			phandle = <0x03>;
+
+			bar: barnode {
+				bar-property = "bar";
+				phandle = <0x04>;
+			};
+		};
+	};
+
+	__symbols__ {
+		frag1 = "/fragment@1";
+		local = "/fragment@1/localinfo";
+		foo = "/fragment@1/__overlay__";
+		bar = "/fragment@1/__overlay__/barnode";
+	};
+};

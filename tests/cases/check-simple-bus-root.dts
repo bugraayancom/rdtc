@@ -1,0 +1,2 @@
+/dts-v1/;
+/ { compatible="simple-bus"; #address-cells=<1>; #size-cells=<1>; a {}; b { reg=<1 2>; }; c@1 { reg=<2 1>; }; };

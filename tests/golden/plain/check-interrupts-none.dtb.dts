@@ -1,0 +1,12 @@
+/dts-v1/;
+
+/ {
+
+	a {
+		interrupts = <0x01>;
+
+		b {
+			interrupts = <0x02>;
+		};
+	};
+};

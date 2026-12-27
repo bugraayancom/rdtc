@@ -1,0 +1,32 @@
+/dts-v1/;
+
+/ {
+
+	bar {
+
+		ports {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+
+			port@0 {
+				reg = <0x00>;
+
+				endpoint {
+					remote-endpoint = <0x01>;
+					phandle = <0x02>;
+				};
+			};
+		};
+	};
+
+	foo {
+
+		port {
+
+			endpoint {
+				remote-endpoint = <0x02>;
+				phandle = <0x01>;
+			};
+		};
+	};
+};

@@ -1,0 +1,23 @@
+/dts-v1/;
+
+/ {
+	a_b;
+	a.b = <0x01>;
+	#x;
+	x#;
+	a,#b;
+	##;
+	a+;
+	a?;
+	,;
+	a,b#c;
+	#a#b;
+	#a_b;
+	linux,phandle = <0x05>;
+	device_type = "a";
+	a,#;
+	#;
+	d_e#;
+	a,b,#c;
+	x_y.z;
+};

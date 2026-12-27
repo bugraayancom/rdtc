@@ -1,0 +1,22 @@
+[package]
+name = "rdtc-cli"
+description = "Command line Device Tree Compiler, a drop-in for dtc"
+keywords = ["devicetree", "dtc", "dts", "dtb", "fdt"]
+categories = ["embedded", "command-line-utilities"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+exclude = ["tests"]
+
+[[bin]]
+name = "rdtc"
+path = "src/main.rs"
+
+[dependencies]
+rdtc = { path = "../rdtc", version = "0.1.0" }
+
+[lints]
+workspace = true

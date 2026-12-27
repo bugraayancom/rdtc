@@ -1,0 +1,2 @@
+/dts-v1/;
+/ { chosen { bootargs; stdout-path=<1>; linux,stdout-path="x"; interrupt-controller; }; a { chosen {}; chosen@1 { bootargs=<1>;}; }; };

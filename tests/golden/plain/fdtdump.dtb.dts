@@ -1,0 +1,45 @@
+/dts-v1/;
+
+/memreserve/	0x0000000000000000 0x000000000000000e;
+/ {
+	model = "MyBoardName";
+	compatible = "MyBoardName", "MyBoardFamilyName";
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+
+	cpus {
+		linux,phandle = <0x01>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		PowerPC,970@0 {
+			device_type = "cpu";
+			reg = <0x00>;
+			linux,boot-cpu;
+		};
+
+		PowerPC,970@1 {
+			device_type = "cpu";
+			reg = <0x01>;
+		};
+	};
+
+	randomnode {
+		string = "foo", "stuff";
+		bytes = [61 62 63 64 65];
+		nbytes = [80 ff];
+
+		child {
+		};
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x00 0x123 0x456 0x87654321>;
+	};
+
+	chosen {
+		bootargs = "root=/dev/sda2";
+		linux,platform = <0x600>;
+	};
+};

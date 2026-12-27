@@ -1,0 +1,2 @@
+/dts-v1/;
+/ { g: g { #gpio-cells=<0>; }; a { gpio=<&g>; gpios=<&g>; x-gpio=<&g>; x-gpios=<&g>; xgpio; a,nr-gpio=<&g>; }; };

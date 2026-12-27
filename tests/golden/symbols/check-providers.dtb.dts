@@ -1,0 +1,131 @@
+/dts-v1/;
+
+/ {
+
+	p0: p0 {
+		#clock-cells = <0x00>;
+		#gpio-cells = <0x02>;
+		gpio-controller;
+		#msi-cells = <0x01>;
+		#reset-cells = <0x01 0x02>;
+		phandle = <0x01>;
+	};
+
+	p1: p1 {
+		#clock-cells = <0x01>;
+		phandle = <0x02>;
+	};
+
+	p2: p2 {
+		phandle = <0x03>;
+	};
+
+	a {
+		clocks = <0x01 0x02 0x01 0x01>;
+	};
+
+	b {
+		clocks = <0x02>;
+	};
+
+	c {
+		clocks = <0x03>;
+	};
+
+	d {
+		clocks = <0x05>;
+	};
+
+	e {
+		clocks = <0x00 0x01>;
+	};
+
+	f {
+		clocks = [00 01];
+	};
+
+	g {
+		clocks = <0xffffffff 0x02 0x01>;
+	};
+
+	h {
+		clocks = <0x01 0x01>;
+	};
+
+	i {
+		clocks;
+	};
+
+	j {
+		clocks = "abc";
+	};
+
+	k {
+		gpios = <0x01 0x01 0x02>;
+		foo-gpio = <0x01 0x01>;
+		gpio = <0x03>;
+		bar-gpios = <0x01 0x01 0x02 0x00 0x01 0x01 0x02>;
+		xgpio = <0x01>;
+		nr-gpios = <0x01>;
+		a,nr-gpios = <0x01>;
+		gpio-ranges = <0x01>;
+		-gpio = <0x01>;
+	};
+
+	l {
+		gpio-hog;
+		gpios = <0x01 0x02>;
+	};
+
+	l2 {
+		gpios = <0x01 0x02>;
+		gpio-hog;
+	};
+
+	m {
+		msi-parent = <0x03 0x01 0x01>;
+	};
+
+	n {
+		resets = <0x01 0x01>;
+	};
+
+	o {
+		clocks = <0x02 0x01 0x02 0x03>;
+	};
+
+	p {
+		clocks = <0x01 0x00 0x00>;
+
+		p3: x {
+			phandle = <0x04>;
+		};
+	};
+
+	q {
+		clocks = <0x01>;
+	};
+
+	r {
+		phys = <0x01>;
+		dmas = <0x01>;
+		iommus = <0x01>;
+		pwms = <0x01>;
+		hwlocks = <0x01>;
+		mboxes = <0x01>;
+		sound-dai = <0x01>;
+		thermal-sensors = <0x01>;
+		mux-controls = <0x01>;
+		power-domains = <0x01>;
+		io-channels = <0x01>;
+		cooling-device = <0x01>;
+		interrupts-extended = <0x01>;
+	};
+
+	__symbols__ {
+		p0 = "/p0";
+		p1 = "/p1";
+		p2 = "/p2";
+		p3 = "/p/x";
+	};
+};

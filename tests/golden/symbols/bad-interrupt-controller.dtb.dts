@@ -1,0 +1,13 @@
+/dts-v1/;
+
+/ {
+
+	intc: interrupt-controller {
+		interrupt-controller;
+		phandle = <0x01>;
+	};
+
+	__symbols__ {
+		intc = "/interrupt-controller";
+	};
+};

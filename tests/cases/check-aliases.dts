@@ -1,0 +1,2 @@
+/dts-v1/;
+/ { aliases { a="/x"; A="/x"; b_c="/x"; d="x"; e=&x; f="/x/"; g="/y"; h; i=<1>; j="/x","/y"; phandle=<4>; linux,phandle=<4>; l="/"; m="//x"; n1-2="/x"; }; x: x { aliases { q="/z"; }; }; };

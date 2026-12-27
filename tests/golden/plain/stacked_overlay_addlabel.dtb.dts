@@ -1,0 +1,19 @@
+/dts-v1/;
+
+/ {
+
+	fragment@1 {
+		target-path = "/foonode";
+
+		localinfo {
+		};
+
+		__overlay__ {
+			overlay-1-property;
+
+			barnode {
+				bar-property = "bar";
+			};
+		};
+	};
+};

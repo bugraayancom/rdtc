@@ -1,0 +1,111 @@
+/dts-v1/;
+
+/ {
+
+	a {
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+
+		b {
+			ranges;
+			dma-ranges;
+			reg = <0x01>;
+		};
+
+		c {
+			ranges = <0x01 0x02 0x03>;
+			dma-ranges = <0x01 0x02>;
+		};
+
+		d {
+			#address-cells = <0x00>;
+			#size-cells = <0x00>;
+			ranges = <0x01>;
+
+			e {
+				reg = <0x01>;
+				f;
+
+				g {
+				};
+			};
+
+			e2 {
+				ranges;
+			};
+		};
+	};
+
+	h {
+		#address-cells = <0x01>;
+	};
+
+	i {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+	};
+
+	j {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		k {
+		};
+	};
+
+	l {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		k {
+
+			m {
+				reg = <0x01>;
+			};
+		};
+	};
+
+	n {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		ranges;
+
+		k {
+		};
+	};
+
+	o {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		dma-ranges;
+
+		k {
+		};
+	};
+
+	p {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		k {
+			ranges;
+		};
+	};
+
+	q {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		k {
+			dma-ranges;
+		};
+	};
+
+	q2 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		k@1 {
+		};
+	};
+};

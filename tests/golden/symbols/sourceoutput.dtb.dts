@@ -1,0 +1,6 @@
+/dts-v1/;
+
+/ {
+	prop1 = "foo", "bar";
+	prop2 = "foobar";
+};

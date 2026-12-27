@@ -1,0 +1,8 @@
+/dts-v1/;
+/ { #address-cells=<1>; #size-cells=<1>;
+ bus { compatible="foo", "simple-bus"; #address-cells=<2>; #size-cells=<1>; ranges=<0 0 0 1>;
+  a@100000000 { reg=<1 0 1>; }; a2@0,1 { reg=<0 1 1>; }; b@1 { ranges=<0 0 1 1>; #address-cells=<1>; #size-cells=<1>; };
+  c { }; c2 { #address-cells=<2>; #size-cells=<1>; ranges; }; d@5 { }; f { compatible="x"; x{}; }; g@A { reg=<0 10 1>; }; h { reg=<0 0 1>; };
+  bus { compatible="simple-bus"; ranges; #address-cells=<2>; #size-cells=<1>; }; bus3 { compatible="simple-bus"; #address-cells=<1>; #size-cells=<1>; };
+ };
+};

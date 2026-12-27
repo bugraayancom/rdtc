@@ -1,0 +1,44 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x00>;
+
+	test1 {
+		subnodes = <0x02>;
+		linux,phandle = <0x01>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		PowerPC,970@0 {
+			device_type = "cpu";
+			reg = <0x00>;
+			clock-frequency = <0x5f5e1000>;
+			timebase-frequency = <0x1fca055>;
+			linux,boot-cpu;
+			i-cache-size = <0x10000>;
+			d-cache-size = <0x8000>;
+
+			another-sub-node {
+				should-be-ignored;
+
+				yet-another {
+					should-also-be-ignored;
+				};
+			};
+		};
+
+		PowerPC,970@1 {
+			device_type = "cpu";
+			reg = <0x01>;
+			clock-frequency = <0x5f5e1000>;
+			timebase-frequency = <0x1fca055>;
+			i-cache-size = <0x10000>;
+			d-cache-size = <0x8000>;
+		};
+	};
+
+	test2 {
+		subnodes = <0x00>;
+	};
+};

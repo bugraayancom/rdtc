@@ -1,0 +1,13 @@
+/dts-v1/;
+
+/ {
+	device_type = <0xdeadbeef>;
+	model = <0xdeadbeef>;
+	status = <0xdeadbeef>;
+	label = <0xdeadbeef>;
+	foobar-names = <0x666f6f00 0x01>;
+
+	node {
+		compatible = [67 6f 6f 64 00 de ad be ef];
+	};
+};

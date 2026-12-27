@@ -1,0 +1,176 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x00>;
+
+	dev {
+
+		port {
+
+			e1: endpoint {
+				remote-endpoint = <0x01>;
+				phandle = <0x02>;
+			};
+		};
+	};
+
+	dev2 {
+
+		port {
+
+			e2: endpoint {
+				remote-endpoint = <0x02>;
+				phandle = <0x01>;
+			};
+		};
+	};
+
+	dev3 {
+
+		port {
+
+			e3: endpoint {
+				remote-endpoint = <0x02>;
+				phandle = <0x05>;
+			};
+		};
+	};
+
+	dev4 {
+
+		ports {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+
+			port@0 {
+				reg = <0x00>;
+
+				e4: endpoint {
+					phandle = <0x03>;
+				};
+			};
+
+			port@1 {
+				reg = <0x02>;
+
+				endpoint {
+					remote-endpoint = <0x03>;
+				};
+			};
+
+			prt@2 {
+				reg = <0x02>;
+
+				ep {
+					remote-endpoint = <0x03>;
+				};
+			};
+		};
+	};
+
+	dev5 {
+
+		ports {
+
+			port@0 {
+				reg = <0x00 0x01>;
+
+				endpoint@0 {
+				};
+
+				endpoint@1 {
+					reg = <0x01>;
+				};
+			};
+
+			port@1 {
+
+				endpoint@1 {
+				};
+			};
+
+			port {
+				reg = <0x00>;
+
+				endpoint {
+					reg = <0x00>;
+				};
+			};
+		};
+	};
+
+	dev6 {
+		phandle = <0x04>;
+
+		port {
+
+			endpoint {
+				remote-endpoint = <0x00>;
+			};
+		};
+
+		port2 {
+
+			endpoint {
+				remote-endpoint = <0x63>;
+			};
+		};
+
+		port@0 {
+
+			endpoint@0 {
+				remote-endpoint = <0x04>;
+			};
+		};
+
+		port@7 {
+		};
+
+		port@8 {
+
+			x {
+			};
+		};
+	};
+
+	dev7 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		port@0 {
+			reg = <0x00>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+
+			endpoint@0 {
+				reg = <0x00>;
+			};
+
+			endpoint@1 {
+				reg = <0x00>;
+			};
+
+			endpoint@a {
+				reg = <0x0a>;
+			};
+		};
+
+		port@1 {
+			reg = <0x01>;
+			#address-cells = <0x02>;
+			#size-cells = <0x01>;
+
+			endpoint@0 {
+				reg = <0x00>;
+			};
+		};
+	};
+
+	__symbols__ {
+		e1 = "/dev/port/endpoint";
+		e2 = "/dev2/port/endpoint";
+		e3 = "/dev3/port/endpoint";
+		e4 = "/dev4/ports/port@0/endpoint";
+	};
+};

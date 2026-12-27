@@ -1,0 +1,5 @@
+/dts-v1/;
+/plugin/;
+&foo { a@1 { }; #address-cells=<1>; interrupts=<1>; clocks=<&x 1>, <&y>; i2c { a@5 { reg=<6>; }; }; y: y { }; };
+&bar { interrupts=<1>; interrupt-parent=<&q>; clocks=<&x 1>; spi@1 { a@1 { reg=<2>; }; }; gpios=<&z 1>, <&y>; };
+/ { fragment@9 { target=<&u>; reg=<1>; __overlay__ { reg=<1>; interrupts=<1>; }; }; };

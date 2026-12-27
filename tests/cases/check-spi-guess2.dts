@@ -1,0 +1,4 @@
+/dts-v1/;
+/ { #address-cells=<1>; #size-cells=<0>;
+ q3 { #address-cells=<1>; #size-cells=<0>; b{}; a@1 { reg=<0>; spi-max-frequency=<1>; }; };
+};

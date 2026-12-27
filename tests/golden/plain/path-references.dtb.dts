@@ -1,0 +1,40 @@
+/dts-v1/;
+
+/ {
+	rref = "/";
+	multiref = "/node1", "/node2";
+
+	node1 {
+		ref = "/node2";
+		lref = "/node2";
+	};
+
+	node2 {
+		ref = "/node1";
+		lref = "/node1";
+	};
+
+	foobar {
+
+		baz {
+			ref = "/foo/baz";
+			lref = "/foo/baz";
+		};
+	};
+
+	foo {
+
+		baz {
+			ref = "/foobar/baz";
+			lref = "/foobar/baz";
+		};
+	};
+
+	bar {
+
+		baz {
+			ref = "/bar/baz";
+			lref = "/bar/baz";
+		};
+	};
+};

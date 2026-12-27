@@ -1,0 +1,6 @@
+# Test files are compared byte for byte.
+tests/** -text
+*.dtb binary
+*.bin binary
+tests/golden/** linguist-generated
+tests/dtc-corpus/** linguist-vendored

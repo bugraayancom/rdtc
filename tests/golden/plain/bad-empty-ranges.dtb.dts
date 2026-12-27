@@ -1,0 +1,12 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+
+	node {
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		ranges;
+	};
+};

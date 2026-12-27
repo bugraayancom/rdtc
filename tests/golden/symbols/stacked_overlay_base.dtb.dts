@@ -1,0 +1,13 @@
+/dts-v1/;
+
+/ {
+
+	foo: foonode {
+		foo-property = "foo";
+		phandle = <0x01>;
+	};
+
+	__symbols__ {
+		foo = "/foonode";
+	};
+};

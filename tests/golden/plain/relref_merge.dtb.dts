@@ -1,0 +1,27 @@
+/dts-v1/;
+
+/ {
+
+	node {
+
+		keep-me {
+		};
+
+		subnode1 {
+			property-inline1;
+			property-inline2;
+			property-inline3;
+			selfref = "/node/subnode1";
+
+			add-me {
+			};
+		};
+
+		subnode2 {
+			property-inline1;
+		};
+
+		subnode4 {
+		};
+	};
+};

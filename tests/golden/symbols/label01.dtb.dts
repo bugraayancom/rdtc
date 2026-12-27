@@ -1,0 +1,65 @@
+/dts-v1/;
+
+/memreserve/	0x1000000000000000 0x0000000002000000;
+/memreserve/	0x2000000000000000 0x0100000000000000;
+/memreserve/	0x0000000000000000 0x0000000000000014;
+/ {
+	model = "MyBoardName";
+	compatible = "MyBoardName", "MyBoardFamilyName";
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+
+	cpus {
+		linux,phandle = <0x01>;
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		PowerPC,970@0 {
+			device_type = "cpu";
+			reg = <0x00>;
+			clock-frequency = <0x5f5e1000>;
+			timebase-frequency = <0x1fca055>;
+			linux,boot-cpu;
+			i-cache-size = <0x10000>;
+			d-cache-size = <0x8000>;
+		};
+
+		PowerPC,970@1 {
+			device_type = "cpu";
+			reg = <0x01>;
+			clock-frequency = <0x5f5e1000>;
+			timebase-frequency = <0x1fca055>;
+			i-cache-size = <0x10000>;
+			d-cache-size = <0x8000>;
+		};
+	};
+
+	node: randomnode {
+		string = "foo", "stuffstuff\t\t\t\n\n\n";
+		blob = [0a 0b 0c 0d de ea ad be ef];
+		ref = <0x02 0x00 0xffffffff>;
+		mixed = [61 62 63 00 12 34 00 00 00 0a 00 00 00 0b 00 00 00 0c];
+		tricky1 = "abc";
+		phandle = <0x03>;
+
+		subnode: child {
+			phandle = <0x04>;
+		};
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x00 0x00 0x00 0x20000000>;
+		phandle = <0x02>;
+	};
+
+	chosen {
+		bootargs = "root=/dev/sda2";
+		linux,platform = <0x600>;
+	};
+
+	__symbols__ {
+		node = "/randomnode";
+		subnode = "/randomnode/child";
+	};
+};

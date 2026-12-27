@@ -1,0 +1,8 @@
+/dts-v1/;
+
+/ {
+	prop-str = "hello world", "nastystring: \a\b\t\n\v\f\r\\\"";
+	prop-int64 = <0xdeadbeef 0x1abcdef 0xdeadbeef 0x1abcdef>;
+	prop-int = <0xdeadbeef 0x75bcd15>;
+	prop-bytes = [00 01 02 03 04 00 01 02 03 04];
+};

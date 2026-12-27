@@ -1,0 +1,40 @@
+/dts-v1/;
+
+/ {
+
+	node_label: node {
+		phandle = <0x01>;
+
+		keep-me {
+		};
+
+		label: subnode1 {
+			property-inline1;
+			property-inline2;
+			property-inline3;
+			selfref = "/node/subnode1";
+			phandle = <0x02>;
+
+			add-me {
+			};
+		};
+
+		subnode2 {
+			property-inline1;
+		};
+
+		subnode4 {
+		};
+	};
+
+	node2_label: node2 {
+		property-inline1;
+		phandle = <0x03>;
+	};
+
+	__symbols__ {
+		node_label = "/node";
+		label = "/node/subnode1";
+		node2_label = "/node2";
+	};
+};

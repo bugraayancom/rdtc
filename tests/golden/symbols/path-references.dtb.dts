@@ -1,0 +1,55 @@
+/dts-v1/;
+
+/ {
+	rref = "/";
+	multiref = "/node1", "/node2";
+
+	n1: node1 {
+		ref = "/node2";
+		lref = "/node2";
+		phandle = <0x01>;
+	};
+
+	n2: node2 {
+		ref = "/node1";
+		lref = "/node1";
+		phandle = <0x02>;
+	};
+
+	foobar {
+
+		n3: baz {
+			ref = "/foo/baz";
+			lref = "/foo/baz";
+			phandle = <0x03>;
+		};
+	};
+
+	foo {
+
+		n4: baz {
+			ref = "/foobar/baz";
+			lref = "/foobar/baz";
+			phandle = <0x04>;
+		};
+	};
+
+	n5: bar {
+		phandle = <0x05>;
+
+		n6: baz {
+			ref = "/bar/baz";
+			lref = "/bar/baz";
+			phandle = <0x06>;
+		};
+	};
+
+	__symbols__ {
+		n1 = "/node1";
+		n2 = "/node2";
+		n3 = "/foobar/baz";
+		n4 = "/foo/baz";
+		n5 = "/bar";
+		n6 = "/bar/baz";
+	};
+};

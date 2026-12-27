@@ -1,0 +1,2 @@
+/dts-v1/;
+/ { a { compatible; model; status; label; device_type; x-names; foo-names="a","b"; -names=<1>; names=<1>; status2; }; b { compatible=""; model=""; status="",""; label="a\0b"; device_type=[61 62]; c-names=[00]; d-names=[61]; }; };

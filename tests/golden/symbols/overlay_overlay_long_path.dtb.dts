@@ -1,0 +1,61 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+
+	fragment@0 {
+		target = <&subtest_with_long_path>;
+
+		__overlay__ {
+
+			lpath_0: test-0 {
+				prop = "lpath";
+				phandle = <0x01>;
+			};
+
+			lpath_1: test-1 {
+				prop = "lpath";
+				phandle = <0x02>;
+			};
+
+			lpath_2: test-2 {
+				prop = "lpath";
+				phandle = <0x03>;
+			};
+
+			lpath_3: test-3 {
+				prop = "lpath";
+				phandle = <0x04>;
+			};
+
+			lpath_4: test-4 {
+				prop = "lpath";
+				phandle = <0x05>;
+			};
+
+			lpath_5: test-5 {
+				prop = "lpath";
+				phandle = <0x06>;
+			};
+
+			lpath_6: test-6 {
+				prop = "lpath";
+				phandle = <0x07>;
+			};
+		};
+	};
+
+	__symbols__ {
+		lpath_0 = "/fragment@0/__overlay__/test-0";
+		lpath_1 = "/fragment@0/__overlay__/test-1";
+		lpath_2 = "/fragment@0/__overlay__/test-2";
+		lpath_3 = "/fragment@0/__overlay__/test-3";
+		lpath_4 = "/fragment@0/__overlay__/test-4";
+		lpath_5 = "/fragment@0/__overlay__/test-5";
+		lpath_6 = "/fragment@0/__overlay__/test-6";
+	};
+
+	__fixups__ {
+		subtest_with_long_path = "/fragment@0:target:0";
+	};
+};
